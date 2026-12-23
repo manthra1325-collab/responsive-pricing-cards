@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gridloom — Responsive Product Pricing Cards</title>
+  <meta name="description" content="Choose a Gridloom workspace plan. Switch between monthly and yearly billing to compare Starter, Pro, and Team pricing.">
+  <!-- Inline SVG favicon so browsers never log a 404 for /favicon.ico -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233730a3'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%23ffffff'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%230f766e'/%3E%3Crect x='14' y='34' width='36' height='16' rx='4' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- defer runs script.js after HTML is parsed -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Keyboard skip link -->
+  <a class="skip-link" href="#pricing">Skip to pricing plans</a>
+
+  <!-- Simple page header with fictional brand name -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Gridloom</span>
+      </a>
+      <h1 class="site-title">Workspace Plans</h1>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <section id="pricing" class="pricing-section" aria-labelledby="pricing-heading">
+      <div class="container">
+        <!-- Section heading & short subtitle -->
+        <div class="pricing-header">
+          <h2 id="pricing-heading">Simple, transparent pricing</h2>
+          <p class="pricing-subtitle">
+            Plan projects, organize docs, and ship faster with Gridloom. Pick the plan that fits your work — switch billing anytime.
+          </p>
+
+          <!-- Billing period toggle using real <button> elements -->
+          <div class="billing-controls">
+            <div class="billing-toggle" role="group" aria-label="Billing period">
+              <button
+                type="button"
+                class="toggle-btn active"
+                data-billing="monthly"
+                aria-pressed="true"
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                class="toggle-btn"
+                data-billing="yearly"
+                aria-pressed="false"
+              >
+                Yearly
+              </button>
+            </div>
+
+            <!-- Savings note shown only when Yearly billing is active -->
+            <p id="savings-note" class="savings-note" hidden>Save about 20%</p>
+          </div>
+
+          <!-- Polite live region announces price updates to screen readers -->
+          <p id="billing-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+
+        <!--
+          Pricing Cards Grid
+          Default HTML order is Starter -> Pro -> Team (desktop >= 800px).
+          Below 800px, script.js uses window.matchMedia to reorder the DOM to
+          Pro -> Starter -> Team without CSS "order", keeping visual, keyboard,
+          and screen-reader order identical on every screen size.
+        -->
+        <div class="pricing-grid">
+          <!-- Card 1: Starter -->
+          <article class="card card-starter" aria-labelledby="plan-starter">
+            <!-- Empty slot keeps heading baselines visually aligned on desktop -->
+            <div class="ribbon-slot" aria-hidden="true"></div>
+
+            <div class="card-header">
+              <h3 id="plan-starter" class="plan-name">Starter</h3>
+              <p class="plan-desc">Essential planning tools for solo makers just getting started.</p>
+            </div>
+
+            <div class="price-block">
+              <p class="price-row">
+                <span class="price-value" data-monthly="499" data-yearly="4790"></span>
+                <span class="price-unit">per month</span>
+              </p>
+              <p class="card-savings" hidden>Save about 20%</p>
+            </div>
+
+            <ul class="feature-list" aria-label="Starter plan features">
+              <li><span class="check" aria-hidden="true">&#10003;</span> Up to 5 active projects</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> List and basic board views</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> 5 GB encrypted file storage</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> PDF and Markdown exports</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> Standard email support</li>
+            </ul>
+
+            <button type="button" class="cta-btn cta-outline" data-plan="Starter">
+              Start with Starter
+            </button>
+          </article>
+
+          <!-- Card 2: Pro (Featured / Popular) -->
+          <article class="card card-pro" aria-labelledby="plan-pro">
+            <div class="ribbon-slot">
+              <span class="card-ribbon ribbon-popular">Popular</span>
+            </div>
+
+            <div class="card-header">
+              <h3 id="plan-pro" class="plan-name">Pro</h3>
+              <p class="plan-desc">For independent creators managing multiple client workspaces.</p>
+            </div>
+
+            <div class="price-block">
+              <p class="price-row">
+                <!-- Prices live exclusively in data-monthly and data-yearly -->
+                <span class="price-value" data-monthly="999" data-yearly="9590"></span>
+                <span class="price-unit">per month</span>
+              </p>
+              <p class="card-savings" hidden>Save about 20%</p>
+            </div>
+
+            <ul class="feature-list" aria-label="Pro plan features">
+              <li><span class="check" aria-hidden="true">&#10003;</span> Unlimited projects and doc pages</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> Timeline, Kanban, and calendar views</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> 50 GB encrypted file storage</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> Custom client share links</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> Priority email support</li>
+            </ul>
+
+            <button type="button" class="cta-btn cta-primary" data-plan="Pro">
+              Choose Pro
+            </button>
+          </article>
+
+          <!-- Card 3: Team (Best Value) -->
+          <article class="card card-team" aria-labelledby="plan-team">
+            <div class="ribbon-slot">
+              <span class="card-ribbon ribbon-value">Best Value</span>
+            </div>
+
+            <div class="card-header">
+              <h3 id="plan-team" class="plan-name">Team</h3>
+              <p class="plan-desc">Shared workflows, permissions, and reporting for growing teams.</p>
+            </div>
+
+            <div class="price-block">
+              <p class="price-row">
+                <span class="price-value" data-monthly="1999" data-yearly="19190"></span>
+                <span class="price-unit">per month</span>
+              </p>
+              <p class="card-savings" hidden>Save about 20%</p>
+            </div>
+
+            <ul class="feature-list" aria-label="Team plan features">
+              <li><span class="check" aria-hidden="true">&#10003;</span> Everything included in Pro</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> Up to 15 team seats included</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> 250 GB shared file storage</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> Role-based access controls</li>
+              <li><span class="check" aria-hidden="true">&#10003;</span> Dedicated onboarding session</li>
+            </ul>
+
+            <button type="button" class="cta-btn cta-outline" data-plan="Team">
+              Choose Team
+            </button>
+          </article>
+        </div>
+
+        <!-- Feedback line shown when a CTA button is clicked -->
+        <p id="plan-feedback" class="plan-feedback" role="status" aria-live="polite" hidden></p>
+
+        <!-- Small footnote clarifying fictional demo pricing -->
+        <p class="pricing-footnote">
+          Prices shown are for the fictional Gridloom demo product. No real payment is processed.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Gridloom &middot; Fictional SaaS pricing demo built with HTML, CSS, and vanilla JavaScript.</p>
+    </div>
+  </footer>
+</body>
+</html>
