@@ -1,5 +1,7 @@
 # Gridloom — Responsive Product Pricing Cards
 
+**Live demo:** https://manthra1325-collab.github.io/responsive-pricing-cards/
+
 A responsive, accessible SaaS pricing section built for the **"Responsive Product Pricing Cards"** internship project using plain HTML, CSS, and vanilla JavaScript (no frameworks, libraries, or build step).
 
 ## Project Files
